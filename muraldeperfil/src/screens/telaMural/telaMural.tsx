@@ -2,10 +2,11 @@ import { ScrollView, View } from "react-native";
 import PerfilCartao from "../../components/perfilCartao/perfilCartao";
 import Cartao from "../../components/cartao/cartao";
 import Botao from "../../components/botao/botao";
+import { styles } from "./style";
 
 export default function TelaMural({navigation, perfil}: any) {
     return (
-        <ScrollView>
+        <ScrollView contentContainerStyle={styles.lista}>
             <Cartao>
                 <View>
                     <Botao text="Novo Perfil" onPress={() => navigation.navigate("cadastro")}/>

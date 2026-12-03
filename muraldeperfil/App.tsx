@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import TelaMural from './src/screens/telaMural/telaMural';
 import TelaCadastro from './src/screens/telaCadastro/telaCadastro';
 
@@ -11,18 +12,17 @@ type Perfil = {
   color: string;
 };
 
+type RootStackParamList = {
+  mural: undefined;
+  cadastro: undefined;
+};
+
 const CORES = ['#7c3aed', '#0ea5e9', '#f97316', '#10b981'];
 
-export default function App() {
-  const [tela, setTela] = useState<'mural' | 'cadastro'>('mural');
-  const [perfil, setPerfil] = useState<Perfil[]>([]);
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
-  // Navegação simples entre as duas telas, sem dependências extras
-  const navigation = {
-    navigate: (destino: string) =>
-      setTela(destino === 'cadastro' ? 'cadastro' : 'mural'),
-    goBack: () => setTela('mural'),
-  };
+export default function App() {
+  const [perfil, setPerfil] = useState<Perfil[]>([]);
 
   const salvarPerfil = ({
     text,
@@ -46,28 +46,23 @@ export default function App() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Mural de Perfis</Text>
+    <NavigationContainer>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: { backgroundColor: '#7c3aed' },
+          headerTintColor: '#fff',
+          headerTitleStyle: { fontWeight: 'bold' },
+          contentStyle: { backgroundColor: '#f1f5f9' },
+        }}
+      >
+        <Stack.Screen name="mural" options={{ title: 'Mural de Perfis' }}>
+          {(props) => <TelaMural {...props} perfil={perfil} />}
+        </Stack.Screen>
 
-      {tela === 'mural' ? (
-        <TelaMural navigation={navigation} perfil={perfil} />
-      ) : (
-        <TelaCadastro navigation={navigation} onSave={salvarPerfil} />
-      )}
-    </View>
+        <Stack.Screen name="cadastro" options={{ title: 'Novo Perfil' }}>
+          {(props) => <TelaCadastro {...props} onSave={salvarPerfil} />}
+        </Stack.Screen>
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingTop: 60,
-    paddingHorizontal: 20,
-    backgroundColor: '#f1f5f9',
-  },
-  titulo: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    marginBottom: 16,
-  },
-});
