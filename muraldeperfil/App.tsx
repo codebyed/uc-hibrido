@@ -19,7 +19,6 @@ type RootStackParamList = {
 
 const CORES = ['#7c3aed', '#0ea5e9', '#f97316', '#10b981'];
 
-// perfils
 const perfils: Perfil[] = [
   {
     id: '1',
