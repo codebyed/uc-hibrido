@@ -148,23 +148,16 @@ export default function App() {
   };
 
   return (
-    /**
-     * NavigationContainer: obrigatório para apps com React Navigation.
-     * Envolve toda a estrutura de navegação.
-     */
+    // NavigationContainer: obrigatorio para apps com React Navigation.
+    // Envolve toda a estrutura de navegacao.
     <NavigationContainer>
-      /**
-       * Stack.Navigator: gerencia a pilha de telas (ultima aberta fica por cima).
-       * screenOptions: configuracoes visuais comuns a TODAS as telas da pilha.
-       *
-       * Explicacao do objeto screenOptions (cada chave: valor):
-       *   headerStyle: objeto com backgroundColor roxo (#7c3aed)
-       *   headerTintColor: branco (#fff) para textos e icones
-       *   headerTitleStyle: objeto com fontWeight bold (negrito)
-       *   contentStyle: objeto com backgroundColor cinza claro (#f1f5f9)
-       *
-       * Vantagem: define tudo em UM lugar, nao repete em cada tela
-       */
+      // Stack.Navigator: gerencia a pilha de telas (ultima aberta fica por cima).
+      // screenOptions: configuracoes visuais comuns a TODAS as telas da pilha.
+      //   headerStyle: backgroundColor roxo (#7c3aed)
+      //   headerTintColor: branco (#fff) textos/icones
+      //   headerTitleStyle: fontWeight bold (negrito)
+      //   contentStyle: backgroundColor cinza claro (#f1f5f9)
+      // Vantagem: define tudo em UM lugar, nao repete em cada tela
       <Stack.Navigator
         screenOptions={{
           headerStyle: { backgroundColor: '#7c3aed' },
@@ -173,12 +166,12 @@ export default function App() {
           contentStyle: { backgroundColor: '#f1f5f9' },
         }}
       >
-        {/* TELA 1: Mural de Perfis - name="mural" - passa perfil via render prop */}
+        // TELA 1: Mural de Perfis - name="mural" - passa perfil via render prop
         <Stack.Screen name="mural" options={{ title: 'Mural de Perfis' }}>
           {(props) => <TelaMural {...props} perfil={perfil} />}
         </Stack.Screen>
 
-        {/* TELA 2: Cadastro de Perfil - name="cadastro" - passa onSave via render prop */}
+        // TELA 2: Cadastro de Perfil - name="cadastro" - passa onSave via render prop
         <Stack.Screen name="cadastro" options={{ title: 'Novo Perfil' }}>
           {(props) => <TelaCadastro {...props} onSave={salvarPerfil} />}
         </Stack.Screen>
