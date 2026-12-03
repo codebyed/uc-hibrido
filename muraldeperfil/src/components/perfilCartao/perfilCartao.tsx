@@ -1,4 +1,4 @@
-import {Text, View} from "react-native"
+import {Button, Text, View} from "react-native"
 import { useState } from "react";
 import Cartao from "../cartao/cartao"
 import Cabecalho from "../cabecalho/cabecalho";
