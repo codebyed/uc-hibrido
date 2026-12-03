@@ -19,31 +19,61 @@ type RootStackParamList = {
 
 const CORES = ['#7c3aed', '#0ea5e9', '#f97316', '#10b981'];
 
+// perfils
+const perfils: Perfil[] = [
+  {
+    id: '1',
+    name: 'João',
+    position: 'Desenvolvedor',
+    bio: 'Amo programar',
+    color: '#7c3aed',
+  },
+  {
+    id: '2',
+    name: 'Maria',
+    position: 'Designer',
+    bio: 'Amo design',
+    color: '#0ea5e9',
+  },
+  {
+    id: '3',
+    name: 'Pedro',
+    position: 'Gerente',
+    bio: 'Amo gerenciar',
+    color: '#f97316',
+  },
+  {
+    id: '4',
+    name: 'Ana',
+    position: 'Analista',
+    bio: 'Amo analisar',
+    color: '#10b981',
+  },
+];
+
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   const [perfil, setPerfil] = useState<Perfil[]>([]);
 
   const salvarPerfil = ({
-    text,
+  text,
+  position,
+  bio,
+}: {
+  text: string;
+  position: string;
+  bio: string;
+}) => {
+  const novoUsuario = {
+    id: String(Date.now()),
+    color: CORES[perfil.length % CORES.length],
+    name: text,
     position,
     bio,
-  }: {
-    text: string;
-    position: string;
-    bio: string;
-  }) => {
-    setPerfil((atuais) => [
-      ...atuais,
-      {
-        id: String(Date.now()),
-        name: text,
-        position,
-        bio,
-        color: CORES[atuais.length % CORES.length],
-      },
-    ]);
   };
+  setPerfil([...perfil, novoUsuario]);
+};
 
   return (
     <NavigationContainer>
