@@ -71,6 +71,29 @@ const perfils: Perfil[] = [
 /**
  * Cria o navegador de pilha (Stack Navigator) tipado com TypeScript.
  * O tipo RootStackParamList garante que só existam as rotas 'mural' e 'cadastro'.
+ *
+ * Explicação TOKEN POR TOKEN da linha:
+ *   const Stack = createNativeStackNavigator<RootStackParamList>();
+ *    |     |    |    |                       |                    |  |
+ *    |     |    |    |                       |                    |  +-- ;  Fim da declaração
+ *    |     |    |    |                       |                    +-- ()  Chama a função (executa)
+ *    |     |    |    |                       +-- <Tipo>  Generics TypeScript - passa RootStackParamList
+ *    |     |    |    +-- createNativeStackNavigator  Função do '@react-navigation/native-stack'
+ *    |     |    +-- =  Atribuição - guarda retorno na constante
+ *    |     +-- Stack  Nome da constante (tem Navigator, Screen, Group)
+ *    +-- const  Declara constante imutável (nao pode reatribuir)
+ *
+ * O que cada token FAZ na prática:
+ *   const           -> "Vou criar uma constante chamada Stack"
+ *   Stack           -> "Nome da constante (uso <Stack.Navigator> depois)"
+ *   =               -> "Guarde o resultado da direita aqui"
+ *   createNativeStackNavigator -> "Fabrica de navegadores nativos (React Navigation)"
+ *   <RootStackParamList> -> "Tipo para validar rotas/params (type-safe)"
+ *   ()              -> "EXECUTE a função agora (factory pattern)"
+ *   ;               -> "Fim da instrução"
+ *
+ * Resumo: Cria objeto Stack tipado que sabe quais rotas existem
+ *         e vira a "entrada" para <Stack.Navigator> e <Stack.Screen>.
  */
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -78,6 +101,22 @@ export default function App() {
   /**
    * Estado que guarda a lista de perfis exibida no mural.
    * Inicia vazio ([]). Para começar com os exemplos, use: useState<Perfil[]>(perfils)
+   *
+   * Explicação TOKEN POR TOKEN da linha:
+   *   const [perfil, setPerfil] = useState<Perfil[]>([]);
+   *    |    |        |          |             |      |
+   *    |    |        |          |             |      +-- []  Valor inicial (array vazio)
+   *    |    |        |          |             +-- <Perfil[]>  Generics - tipo do estado
+   *    |    |        |          +-- useState  Hook React - cria estado reativo
+   *    |    |        +-- =  Atribuição - resultado do useState vai para a esquerda
+   *    |    +-- [perfil, setPerfil]  Desestruturação array - pega valor e setter
+   *    +-- const  Declara constante (o array [valor, setter] não muda, só o conteúdo)
+   *
+   * Como funciona na prática:
+   *   1. Primeira renderização: perfil = [] (array vazio)
+   *   2. Chama setPerfil(novaLista) -> React agenda re-render
+   *   3. Próxima renderização: perfil = novaLista (valor atualizado)
+   *   4. TypeScript garante: só arrays de Perfil sao aceitos
    */
   const [perfil, setPerfil] = useState<Perfil[]>([]);
 
@@ -115,29 +154,31 @@ export default function App() {
      */
     <NavigationContainer>
       /**
-       * Stack.Navigator: gerencia a pilha de telas (última aberta fica por cima).
-       * screenOptions: configurações visuais comuns a TODAS as telas da pilha.
+       * Stack.Navigator: gerencia a pilha de telas (ultima aberta fica por cima).
+       * screenOptions: configuracoes visuais comuns a TODAS as telas da pilha.
+       *
+       * Explicacao do objeto screenOptions (cada chave: valor):
+       *   headerStyle: objeto com backgroundColor roxo (#7c3aed)
+       *   headerTintColor: branco (#fff) para textos e icones
+       *   headerTitleStyle: objeto com fontWeight bold (negrito)
+       *   contentStyle: objeto com backgroundColor cinza claro (#f1f5f9)
+       *
+       * Vantagem: define tudo em UM lugar, nao repete em cada tela
        */
       <Stack.Navigator
         screenOptions={{
-          headerStyle: { backgroundColor: '#7c3aed' }, // Cor de fundo do header (barra superior)
-          headerTintColor: '#fff',                     // Cor do texto/ícones do header
-          headerTitleStyle: { fontWeight: 'bold' },    // Título em negrito
-          contentStyle: { backgroundColor: '#f1f5f9' }, // Cor de fundo da área de conteúdo
+          headerStyle: { backgroundColor: '#7c3aed' },
+          headerTintColor: '#fff',
+          headerTitleStyle: { fontWeight: 'bold' },
+          contentStyle: { backgroundColor: '#f1f5f9' },
         }}
       >
-        /* TELA 1: Mural de Perfis
-           name="mural" - identificador da rota
-           options.title - texto que aparece no header
-           Passa a lista 'perfil' para o componente TelaMural via props */
+        {/* TELA 1: Mural de Perfis - name="mural" - passa perfil via render prop */}
         <Stack.Screen name="mural" options={{ title: 'Mural de Perfis' }}>
           {(props) => <TelaMural {...props} perfil={perfil} />}
         </Stack.Screen>
 
-        /* TELA 2: Cadastro de Perfil
-           name="cadastro" - identificador da rota
-           options.title - texto que aparece no header
-           Passa a funcao 'salvarPerfil' (chamada de onSave) para TelaCadastro */
+        {/* TELA 2: Cadastro de Perfil - name="cadastro" - passa onSave via render prop */}
         <Stack.Screen name="cadastro" options={{ title: 'Novo Perfil' }}>
           {(props) => <TelaCadastro {...props} onSave={salvarPerfil} />}
         </Stack.Screen>
